@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1.0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  <title>生日快乐 - 专属祝福</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- BGM音频 -->
+  <audio id="bgm" loop preload="auto">
+    <source src="music/1.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- 页面容器 -->
+  <div class="page-wrapper">
+    <!-- 密码页面 -->
+    <div id="passwordPage" class="password-page">
+      <div class="password-card">
+        <h1>🎂 生日快乐</h1>
+        <p class="subtitle">请输入密码解锁祝福</p>
+        <input type="password" id="passwordInput" placeholder="输入密码（生日日期）" maxlength="8">
+        <button id="submitBtn" onclick="checkPassword()">解锁祝福</button>
+        <p id="errorMessage" class="error-message">密码错误，请重试</p>
+        <p class="hint-text">做的很烂，将就一下（😀）</p>
+        <p class="hint-text">如果点了没反应，那就是卡了，网站不是很稳定，是有音乐的。图片如果没加载出来，可以多等一等！</p>
+        <button id="playMusicBtn" onclick="playBGM()" class="music-btn">🎵 点击播放音乐</button>
+      </div>
+    </div>
+
+    <!-- 主内容区域 -->
+    <div id="mainContent" style="display: none;">
+      <!-- 回忆页面 -->
+      <div class="page active" data-page="0">
+        <div class="page-content">
+          <h2>💫 相遇</h2>
+          <div class="image-row single-image">
+            <img src="photo/sky.jpg" alt="相遇" class="memory-image">
+          </div>
+          <p>昂～说起来认识，一定要说具体我俩肯定都不知道，这还说啥了。也不难怪，可能这是天注定咱俩得认识哈，什么唯物唯心的，不谈这些，也是认识跨了一个阶段了哈。光遇嘛，感觉确实很巧，现在也不谈那些了，至少现在还在一块玩😋
+          </p>
+        </div>
+      </div>
+
+      <div class="page" data-page="1">
+        <div class="page-content">
+          <h2>💬 聊天</h2>
+          <div class="image-row">
+            <img src="photo/cat.jpg" style="max-width: 100%;" alt="一起学习" class="memory-image">
+            <img src="photo/ca.jpg" style="max-width: 100%;" alt="校园时光" class="memory-image">
+          </div>
+          <p>说着聊天，我俩也不是叽叽喳喳的消息轰炸的类型，我觉得感觉有点属于俩淡人，虽然这样，我俩也都不会觉得奇怪，有就发，没有就自己玩。你的香猫，我一定要摸到！一天天再给我炫耀来的，我的小猫也是非常可爱的，不比你的差哈。
+          </p>
+        </div>
+      </div>
+
+      <div class="page" data-page="2">
+        <div class="page-content">
+          <h2>✈️ 见面</h2>
+          <div class="image-row">
+            <img src="photo/1.jpg" alt="海边旅行" class="memory-image">
+            <img src="photo/2.jpg" alt="山顶自拍" class="memory-image">
+          </div>
+          <p>
+            虽然说咱俩只见过一次，认识这么久才一次，我嘞个去了。虽然当时想象过见面会不会尴尬，毕竟网友面基啊，但是总得过程感觉完全没有啊，虽然第一次见面怎么就脱光了啊！从某个角度来说，是我第一次出去玩，也是第一次找真正的朋友吧。距离见面都已经过了一年多了，我去，好快。
+          </p>
+        </div>
+      </div>
+
+      <div class="page" data-page="3">
+        <div class="page-content">
+          <h2>🎁 礼物</h2>
+          <div class="image-row">
+            <img src="photo/3.jpg" alt="生日派对" class="memory-image">
+            <img src="photo/4.jpg" alt="朋友欢聚" class="memory-image">
+          </div>
+          <p>
+            啧，其实说到这个，感觉我都没有送过你什么东西，一直都是你在送我东西，完全白嫖来的，是我差点脑子吧，着实想不到这方面。。感谢老姐每次都想到我，但是我也没有说忘记你啥的哈，主要每次我都想不到送啥东西。。求一个浪漫一点的脑子。在这里再次感谢老铁给我送的东西。
+          </p>
+        </div>
+      </div>
+
+      <div class="page" data-page="4">
+        <div class="page-content">
+          <h2>🎮 游戏搭子</h2>
+          <div class="image-row">
+            <img src="photo/5.jpg" alt="展望未来" class="memory-image">
+            <img src="photo/6.jpg" alt="一起奋斗" class="memory-image">
+          </div>
+          <p>昂，光遇，铲，王者，还有啥来着，我只想得起这仨，其他的想不起来了，但是差不多，也就这点游戏玩来玩去，啥输输赢赢的不扯这些，俩人也都不是啥玩游戏很牛逼的，我真说够了，但是玩游戏嘛开心就好嘛，喵喵喵。</p>
+        </div>
+      </div>
+
+      <div class="page" data-page="5">
+        <div class="page-content">
+          <h2>🔥 火花</h2>
+          <div class="image-row single-image">
+            <img src="photo/7.jpg" alt="火花" class="memory-image">
+          </div>
+          <p>
+            我去，我们小火人都快七百天了，呃呃呃，我这截屏时间是5.31截屏的，可能今天时间更多了，可惜了，当时要不是高考一百多天的断了，可恨啊，就更多了，恨啊，太恨了。说到这个，我觉得挺好笑的，分享的视频真的看了嘛！感觉好那个，其实有时候可能都没看。。。
+          </p>
+        </div>
+      </div>
+
+      <div class="page" data-page="6">
+        <div class="page-content">
+          <h2>📍 距离</h2>
+          <div class="image-row">
+            <img src="photo/8.jpg" alt="一起听歌" class="memory-image">
+            <img src="photo/9.jpg" alt="演唱会" class="memory-image">
+          </div>
+          <p>好之，之前咱俩远，我上大学之后，你就是离我最近的。but，现在你又是离我最远的。问题不大啊，距离远咋了，等着啊，国庆我一定努力，几十个小时的火车而已，我一定要尝到你那的吃的，一直在炫耀，我一直在嫉妒，妒忌，啊啊。
+          </p>
+        </div>
+      </div>
+
+      <div class="page" data-page="7">
+        <div class="page-content">
+          <h2>🎂 结尾</h2>
+          <div class="image-row single-image">
+            <img src="photo/10.jpg" alt="结尾" class="memory-image">
+          </div>
+          <p>
+            啊，说了这些了，也不知道我到底在说啥东西，想到啥就说啥，什么逻辑啊啥的没有啊，反正你能明白就行了。其实给你做你这个东西来说吧，正好是你之前发我视频我看见了冒出来的想法，效果可能没有你看见的好，但是只有这样了，真的太那个了，手机里面居然我俩合照都没有一张。下次一定得补一下了。嗯，绝对。但是不影响我俩关系。OK啊，继续点吧。
+          </p>
+        </div>
+      </div>
+
+      <!-- 最后一页：准备祝福 -->
+      <div class="page" data-page="8">
+        <div class="page-content final-page">
+          <h2>🎁 准备好接收祝福了吗？</h2>
+          <p>（效果感觉不是很好，将就一下（狗头））继续点击......</p>
+          <button class="blessing-btn" onclick="startBlessing()">展示展示</button>
+        </div>
+      </div>
+
+      <!-- 导航按钮 -->
+      <div class="navigation">
+        <button id="prevBtn" onclick="prevPage()" disabled>上一页</button>
+        <div class="page-indicators">
+          <span class="indicator-dot active"></span>
+          <span class="indicator-dot"></span>
+          <span class="indicator-dot"></span>
+          <span class="indicator-dot"></span>
+          <span class="indicator-dot"></span>
+          <span class="indicator-dot"></span>
+          <span class="indicator-dot"></span>
+          <span class="indicator-dot"></span>
+          <span class="indicator-dot"></span>
+        </div>
+        <button id="nextBtn" onclick="nextPage()">下一页</button>
+      </div>
+    </div>
+
+    <!-- 选择页面 - 爱心动画前的分支 -->
+    <div id="choicePage" style="display: none;">
+      <div class="choice-container">
+        <h2>🎁 准备好迎接惊喜了吗？</h2>
+        <p class="choice-subtitle">你可以选择：</p>
+        <div class="choice-buttons">
+          <button class="choice-btn scratch-choice" onclick="enterScratchGame()">
+            🎰 好运刮刮乐
+            <span class="choice-note">纯娱乐</span>
+          </button>
+          <button class="choice-btn heart-choice" onclick="goToHeartAnimation()">
+            💖 直接看惊喜
+            <span class="choice-note">跳过游戏</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 好运刮刮乐游戏 -->
+    <div id="scratchGame" style="display: none;">
+      <div class="scratch-overlay"></div>
+      <div class="scratch-modal">
+        <h2>🎰 好运刮刮乐 🎰</h2>
+        <p class="scratch-note">纯娱乐小游戏 - 用手指刮开看看</p>
+        <div class="scratch-card-wrapper">
+          <div class="scratch-card">
+            <div class="scratch-content" id="scratchContent"></div>
+            <canvas id="scratchCanvas" class="scratch-canvas"></canvas>
+          </div>
+          <button class="next-scratch-btn" id="nextScratchBtn" onclick="nextScratchCard()">下一个</button>
+        </div>
+        <div class="scratch-btns">
+          <button class="scratch-exit-btn" onclick="tryExitScratchGame()">退出游戏</button>
+        </div>
+        <p class="scratch-progress">已刮: <span id="scratchedCount">0</span>/9</p>
+      </div>
+    </div>
+
+    <!-- 退出确认弹窗 -->
+    <div id="exitConfirmModal" style="display: none;">
+      <div class="confirm-overlay"></div>
+      <div class="confirm-modal">
+        <p class="confirm-text">还没有全部刮完呢，真的不刮完看看吗？🥺</p>
+        <div class="confirm-btns">
+          <button class="confirm-btn continue-btn" onclick="continueScratch()">继续刮！</button>
+          <button class="confirm-btn exit-btn" onclick="confirmExitScratchGame()">我真的要退出</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 祝福动画区域 -->
+    <div id="blessingContainer" style="display: none;">
+      <div id="heartAnimation" class="animation-container"></div>
+      <div id="fullscreenMessages" class="fullscreen-container"></div>
+      <div id="clickHint" class="click-hint" style="display: none;">🎁 点击空白处揭开最后的礼物</div>
+    </div>
+
+    <!-- 蛋糕动画区域 -->
+    <div id="cakeContainer" style="display: none;">
+      <div class="blessing-text">
+        <p class="blessing-line">Happy Birthday</p>
+      </div>
+      <div class="final-message">
+        <p>最后，我想说，祝我最最最好的朋友，生日快乐！</p>
+        <p>虽然这份礼物不是什么特别的，甚至我觉得不是很满意，嘶，我会继续努力的。</p>
+        <p>希望许fr天天开心，挣大钱！</p>
+      </div>
+      <div class="birthday-art-text">
+        <span class="art-char">生</span>
+        <span class="art-char">日</span>
+        <span class="art-char">快</span>
+        <span class="art-char">乐</span>
+        <span class="art-char">!</span>
+      </div>
+      <div id="particlesContainer"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
